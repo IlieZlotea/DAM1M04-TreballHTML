@@ -1,0 +1,15 @@
+/*Header*/
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgb(242 193 78 / .3);
+    background: rgb(11 7 16 / .94);
+  }
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+  }
