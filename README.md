@@ -1,0 +1,2 @@
+Queen
+Queen és una banda britànica de rock formada en 1970 a Londres integrada originalment pel cantant i pianista Freddie Mercury, el guitarrista Brian May, el bateria Roger Taylor i el baixista John Deacon
