@@ -26,6 +26,79 @@
           </nav>
         </div>
       </header>
+      
+      <main id="contingut">
+        <!-- Interruptor de l'animació del hero -->
+        <input class="switch__input" type="checkbox" id="anim-hero">
+        <!-- HERO: eslògan, botons i figura -->
+        <section class="hero">
+          <div class="container hero__inner">
+            <div class="hero__text">
+              <p class="kicker">Londres · des de 1970</p>
+              <h1>Long live<br><span>the Queen</span></h1>
+              <p>Quatre músics, una sola corona. Rock, òpera i estadis sencers cantant a l'uníson.</p>
+              <div class="actions">
+                <a class="btn" href="musica.html">Escolta la música</a>
+                <a class="btn btn--ghost" href="concerts.html">Concerts</a>
+              </div>
+              <label class="switch" for="anim-hero"><span class="switch__track"></span> Pausa l'animació</label>
+            </div>
+            <figure class="hero__figure">
+              <div class="hero__rays" aria-hidden="true"></div>
+              <img class="hero__photo" src="img/hero.svg" alt="Il·lustració d'un cantant amb el puny alçat sota els focus" width="600" height="700">
+            </figure>
+          </div>
+        </section>
+    
+        <section class="section">
+          <!-- DARRER LLANÇAMENT -->
+          <div class="container promo reveal">
+            <img class="promo__cover" src="img/cover-nadal.svg" alt="Portada il·lustrada pròpia del darrer EP" width="400" height="400">
+            <div class="promo__text">
+              <p class="kicker">Darrer llançament</p>
+              <h2>Thank God It's Christmas... Again!</h2>
+              <p>EP de quatre cançons publicat el 16 de novembre de 2026. Un clàssic nadalenc renovat.</p>
+              <a class="btn" href="https://open.spotify.com/album/5uVEnSIzW6j6u4BOgRQcLs" target="_blank" rel="noopener">Escolta'l a Spotify</a>
+            </div>
+          </div>
+        </section>
+    
+        <section class="section section--alt">
+          <div class="container">
+            <!-- NOVETATS -->
+            <h2 class="title">Novetats</h2>
+            <div class="cards">
+              <article class="card reveal">
+                <img src="img/cover-nadal.svg" alt="Il·lustració pròpia per a la notícia Thank God It’s Christmas... Again!" width="400" height="400" loading="lazy">
+                <div class="card__body">
+                  <p class="tag">Nou EP</p>
+                  <h3>Thank God It's Christmas... Again!</h3>
+                  <p class="muted">16 de novembre de 2026</p>
+                  <p>La cançó nadalenca de 1984 torna amb nous arranjaments de Brian May i Roger Taylor.</p>
+                </div>
+              </article>
+              <article class="card reveal">
+                <img src="img/cover-live.svg" alt="Il·lustració pròpia per a la notícia Queen Budapest (Live)" width="400" height="400" loading="lazy">
+                <div class="card__body">
+                  <p class="tag">En directe</p>
+                  <h3>Queen Budapest (Live)</h3>
+                  <p class="muted">2026</p>
+                  <p>El concert de Budapest torna a l'actualitat amb una nova edició en directe.</p>
+                </div>
+              </article>
+              <article class="card reveal">
+                <img src="img/cover-queen2.svg" alt="Il·lustració pròpia per a la notícia Queen II, edició col·leccionista" width="400" height="400" loading="lazy">
+                <div class="card__body">
+                  <p class="tag">Reedició</p>
+                  <h3>Queen II, edició col·leccionista</h3>
+                  <p class="muted">27 de març de 2026</p>
+                  <p>El segon disc de la banda, amb una nova mescla i material d'arxiu.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <footer class="footer">
         <div class="container footer__inner">
