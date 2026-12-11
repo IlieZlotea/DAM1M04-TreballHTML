@@ -27,6 +27,94 @@
         </div>
       </header>
       
+    <!-- ===== CONTINGUT PRINCIPAL ===== -->
+  <main id="contingut">
+    <section class="page-head">
+      <div class="container">
+        <p class="kicker">En directe</p>
+        <h1>Concerts</h1>
+        <p>Gira tribut fictícia 2027, creada per a aquest exercici.</p>
+      </div>
+    </section>
+    <section class="section">
+      <!-- FILTRES (radio + :checked) I LLISTA DE CONCERTS -->
+      <div class="container filters">
+        <input class="vh filters__radio" type="radio" name="filtre" id="f-tots" checked>
+        <label class="pill" for="f-tots">Tots</label>
+        <input class="vh filters__radio" type="radio" name="filtre" id="f-propers">
+        <label class="pill" for="f-propers">Pròxims amb entrades</label>
+        <input class="vh filters__radio" type="radio" name="filtre" id="f-esgotats">
+        <label class="pill" for="f-esgotats">Esgotats</label>
+        <ul class="gigs">
+          <li class="gig gig--open">
+            <p class="gig__date"><time datetime="2027-03-14"><strong>14</strong> MAR 2027</time></p>
+            <div class="gig__info">
+              <h3>Barcelona</h3>
+              <p>Palau Sant Jordi</p>
+              <p class="status">Entrades disponibles</p>
+            </div>
+            <a class="btn" href="#entrades">Comprar<span class="vh"> entrades per a Barcelona</span></a>
+          </li>
+          <li class="gig gig--sold">
+            <p class="gig__date"><time datetime="2027-04-02"><strong>02</strong> ABR 2027</time></p>
+            <div class="gig__info">
+              <h3>Madrid</h3>
+              <p>Movistar Arena</p>
+              <p class="status">Entrades esgotades</p>
+            </div>
+            <span class="btn btn--off">Esgotat</span>
+          </li>
+          <li class="gig gig--open">
+            <p class="gig__date"><time datetime="2027-04-21"><strong>21</strong> ABR 2027</time></p>
+            <div class="gig__info">
+              <h3>València</h3>
+              <p>Roig Arena</p>
+              <p class="status">Entrades disponibles</p>
+            </div>
+            <a class="btn" href="#entrades">Comprar<span class="vh"> entrades per a València</span></a>
+          </li>
+          <li class="gig gig--open">
+            <p class="gig__date"><time datetime="2027-05-09"><strong>09</strong> MAI 2027</time></p>
+            <div class="gig__info">
+              <h3>Lisboa</h3>
+              <p>MEO Arena</p>
+              <p class="status">Entrades disponibles</p>
+            </div>
+            <a class="btn" href="#entrades">Comprar<span class="vh"> entrades per a Lisboa</span></a>
+          </li>
+          <li class="gig gig--sold">
+            <p class="gig__date"><time datetime="2027-05-28"><strong>28</strong> MAI 2027</time></p>
+            <div class="gig__info">
+              <h3>París</h3>
+              <p>Accor Arena</p>
+              <p class="status">Entrades esgotades</p>
+            </div>
+            <span class="btn btn--off">Esgotat</span>
+          </li>
+          <li class="gig gig--sold">
+            <p class="gig__date"><time datetime="2027-06-19"><strong>19</strong> JUN 2027</time></p>
+            <div class="gig__info">
+              <h3>Londres</h3>
+              <p>The O2</p>
+              <p class="status">Entrades esgotades</p>
+            </div>
+            <span class="btn btn--off">Esgotat</span>
+          </li>
+          <li class="gig gig--open">
+            <p class="gig__date"><time datetime="2027-07-10"><strong>10</strong> JUL 2027</time></p>
+            <div class="gig__info">
+              <h3>Bilbao</h3>
+              <p>Bizkaia Arena</p>
+              <p class="status">Entrades disponibles</p>
+            </div>
+            <a class="btn" href="#entrades">Comprar<span class="vh"> entrades per a Bilbao</span></a>
+          </li>
+        </ul>
+        <p class="note" id="entrades">Concerts i venda d'entrades ficticis. No es pot comprar cap entrada.</p>
+      </div>
+    </section>
+  </main>
+
       <footer class="footer">
         <div class="container footer__inner">
           <ul class="socials">
