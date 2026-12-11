@@ -27,88 +27,142 @@
         </div>
       </header>
 
-        <!-- ===== CONTINGUT PRINCIPAL ===== -->
-  <main id="contingut">
-    <section class="page-head">
-      <div class="container">
-        <p class="kicker">La trajectòria</p>
-        <h1>La història</h1>
-        <p>De Londres als estadis de tot el món.</p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container narrow">
-        <h2 class="title">L'origen</h2>
-        <p>Queen va néixer a Londres el 1970. Freddie Mercury (veu i piano), Brian May (guitarra), Roger Taylor (bateria) i, des de 1971, John Deacon (baix) van crear un so propi que barrejava hard rock, pop, òpera i teatre. Tots quatre van compondre grans èxits.</p>
-      </div>
-    </section>
-
+      <!-- ===== CONTINGUT PRINCIPAL ===== -->
+      <main id="contingut">
+        <section class="page-head">
+          <div class="container">
+            <p class="kicker">La trajectòria</p>
+            <h1>La història</h1>
+            <p>De Londres als estadis de tot el món.</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container narrow">
+            <h2 class="title">L'origen</h2>
+            <p>Queen va néixer a Londres el 1970. Freddie Mercury (veu i piano), Brian May (guitarra), Roger Taylor (bateria) i, des de 1971, John Deacon (baix) van crear un so propi que barrejava hard rock, pop, òpera i teatre. Tots quatre van compondre grans èxits.</p>
+          </div>
+        </section>
     
-    <section class="section">
-      <div class="container">
-        <h2 class="title">Línia temporal</h2>
-        <!-- LÍNIA TEMPORAL -->
-        <ol class="timeline">
-          <li class="event reveal">
-            <img src="img/etapa-origen.svg" alt="Il·lustració de l'etapa: Neix Queen" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1970</p>
-              <h3>Neix Queen</h3>
-              <p>Brian May i Roger Taylor, que venien del grup Smile, s'uneixen a Freddie Mercury.</p>
+        <section class="section section--alt">
+          <!-- CARRUSEL -->
+          <div class="container carousel">
+            <h2 class="title">Galeria</h2>
+            <input class="vh carousel__radio" type="radio" name="slide" id="s1" aria-label="Imatge 1: Els inicis a Londres" checked>
+            <input class="vh carousel__radio" type="radio" name="slide" id="s2" aria-label="Imatge 2: L’època operística">
+            <input class="vh carousel__radio" type="radio" name="slide" id="s3" aria-label="Imatge 3: Els grans estadis">
+            <input class="vh carousel__radio" type="radio" name="slide" id="s4" aria-label="Imatge 4: Un llegat etern">
+            <div class="carousel__window">
+              <div class="carousel__track">
+                <figure class="slide">
+                  <img src="img/etapa-origen.svg" alt="Els inicis a Londres" width="400" height="250">
+                  <figcaption>Els inicis a Londres</figcaption>
+                </figure>
+                <figure class="slide">
+                  <img src="img/etapa-opera.svg" alt="L’època operística" width="400" height="250">
+                  <figcaption>L'època operística</figcaption>
+                </figure>
+                <figure class="slide">
+                  <img src="img/etapa-estadi.svg" alt="Els grans estadis" width="400" height="250">
+                  <figcaption>Els grans estadis</figcaption>
+                </figure>
+                <figure class="slide">
+                  <img src="img/etapa-corona.svg" alt="Un llegat etern" width="400" height="250">
+                  <figcaption>Un llegat etern</figcaption>
+                </figure>
+              </div>
             </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-quartet.svg" alt="Il·lustració de l'etapa: La formació definitiva" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1971</p>
-              <h3>La formació definitiva</h3>
-              <p>John Deacon entra com a baixista i es completa el quartet.</p>
+            <div class="carousel__controls">
+              <div class="arrows arrows--1">
+                <label class="arrow" for="s4" aria-label="Anterior">&#8249;</label>
+                <label class="arrow" for="s2" aria-label="Següent">&#8250;</label>
+              </div>
+              <div class="arrows arrows--2">
+                <label class="arrow" for="s1" aria-label="Anterior">&#8249;</label>
+                <label class="arrow" for="s3" aria-label="Següent">&#8250;</label>
+              </div>
+              <div class="arrows arrows--3">
+                <label class="arrow" for="s2" aria-label="Anterior">&#8249;</label>
+                <label class="arrow" for="s4" aria-label="Següent">&#8250;</label>
+              </div>
+              <div class="arrows arrows--4">
+                <label class="arrow" for="s3" aria-label="Anterior">&#8249;</label>
+                <label class="arrow" for="s1" aria-label="Següent">&#8250;</label>
+              </div>
             </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-disc.svg" alt="Il·lustració de l'etapa: Primer àlbum" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1973</p>
-              <h3>Primer àlbum</h3>
-              <p>Publiquen «Queen», el seu disc de debut.</p>
+            <div class="dots">
+              <label class="dot" for="s1"><span class="vh">Imatge 1</span></label>
+              <label class="dot" for="s2"><span class="vh">Imatge 2</span></label>
+              <label class="dot" for="s3"><span class="vh">Imatge 3</span></label>
+              <label class="dot" for="s4"><span class="vh">Imatge 4</span></label>
             </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-opera.svg" alt="Il·lustració de l'etapa: El gran salt" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1975</p>
-              <h3>El gran salt</h3>
-              <p>«Bohemian Rhapsody» els converteix en un fenomen mundial.</p>
-            </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-estadi.svg" alt="Il·lustració de l'etapa: Live Aid" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1985</p>
-              <h3>Live Aid</h3>
-              <p>La seva actuació a Wembley és recordada com una de les millors de la història del rock.</p>
-            </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-llum.svg" alt="Il·lustració de l'etapa: Comiat de Freddie" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">1991</p>
-              <h3>Comiat de Freddie</h3>
-              <p>Freddie Mercury mor al novembre. El seu llegat continua viu.</p>
-            </div>
-          </li>
-          <li class="event reveal">
-            <img src="img/etapa-corona.svg" alt="Il·lustració de l'etapa: Saló de la Fama" width="400" height="250" loading="lazy">
-            <div>
-              <p class="tag">2001</p>
-              <h3>Saló de la Fama</h3>
-              <p>Queen ingressa al Rock and Roll Hall of Fame.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-  </main>
+          </div>
+        </section>
+    
+        <section class="section">
+          <div class="container">
+            <h2 class="title">Línia temporal</h2>
+            <!-- LÍNIA TEMPORAL -->
+            <ol class="timeline">
+              <li class="event reveal">
+                <img src="img/etapa-origen.svg" alt="Il·lustració de l'etapa: Neix Queen" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1970</p>
+                  <h3>Neix Queen</h3>
+                  <p>Brian May i Roger Taylor, que venien del grup Smile, s'uneixen a Freddie Mercury.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-quartet.svg" alt="Il·lustració de l'etapa: La formació definitiva" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1971</p>
+                  <h3>La formació definitiva</h3>
+                  <p>John Deacon entra com a baixista i es completa el quartet.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-disc.svg" alt="Il·lustració de l'etapa: Primer àlbum" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1973</p>
+                  <h3>Primer àlbum</h3>
+                  <p>Publiquen «Queen», el seu disc de debut.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-opera.svg" alt="Il·lustració de l'etapa: El gran salt" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1975</p>
+                  <h3>El gran salt</h3>
+                  <p>«Bohemian Rhapsody» els converteix en un fenomen mundial.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-estadi.svg" alt="Il·lustració de l'etapa: Live Aid" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1985</p>
+                  <h3>Live Aid</h3>
+                  <p>La seva actuació a Wembley és recordada com una de les millors de la història del rock.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-llum.svg" alt="Il·lustració de l'etapa: Comiat de Freddie" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">1991</p>
+                  <h3>Comiat de Freddie</h3>
+                  <p>Freddie Mercury mor al novembre. El seu llegat continua viu.</p>
+                </div>
+              </li>
+              <li class="event reveal">
+                <img src="img/etapa-corona.svg" alt="Il·lustració de l'etapa: Saló de la Fama" width="400" height="250" loading="lazy">
+                <div>
+                  <p class="tag">2001</p>
+                  <h3>Saló de la Fama</h3>
+                  <p>Queen ingressa al Rock and Roll Hall of Fame.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </main>
 
       <footer class="footer">
         <div class="container footer__inner">
