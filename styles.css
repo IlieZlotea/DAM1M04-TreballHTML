@@ -328,6 +328,10 @@ input:focus-visible + .pill {
   color: var(--gold);
 }
 
+/*===============
+  Peu de pagina
+  ===============*/
+
 /*Footer*/
 .footer {
     padding: 2rem 0;
@@ -354,4 +358,19 @@ input:focus-visible + .pill {
     color: var(--text);
     font-size: 1.3rem;
     transition: transform var(--speed), background var(--speed);
+}
+
+.social:hover,
+.social:focus-visible {
+  transform: translateY(-6px) scale(1.1);
+}
+.social--instagram:hover { background: #c13584; }
+.social--tiktok:hover    { background: #000; }
+.social--youtube:hover   { background: #c4001a; }
+.social--spotify:hover   { background: #127a38; }
+
+.footer__copy {
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: right;           /* copyright a la dreta */
 }
