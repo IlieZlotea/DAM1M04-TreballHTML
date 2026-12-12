@@ -1,4 +1,25 @@
 /*Base*/
+:root {
+    /* Colors */
+    --bg: #0b0710;          /* fons general */
+    --surface: #181022;     /* fons de seccions alternes */
+    --purple: #4b1d6e;
+    --red: #b5122f;
+    --gold: #f2c14e;        /* color principal d'accent */
+    --text: #f6f1e7;
+    --muted: #bdb2c9;
+    --ok: #46d98a;          /* entrades disponibles / camp vàlid */
+    --ko: #ff6b7d;          /* esgotat / camp invàlid */
+  
+    /* Tipografies (Google Fonts) */
+    --font-title: "Cinzel", serif;
+    --font-body: "Montserrat", sans-serif;
+  
+    /* Mides */
+    --radius: 16px;
+    --speed: .35s;          /* durada de les transicions */
+  }
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
