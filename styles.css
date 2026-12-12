@@ -505,3 +505,74 @@ input:focus-visible + .pill {
   border: 0;
   border-radius: var(--radius);
 }
+
+/*===============
+  Pagina historia
+  ===============*/
+
+  /* --- Carrusel sense JavaScript ---
+   4 radios. El radio marcat mou la pista, mostra les seves fletxes
+   i il·lumina el seu punt. */
+.carousel { max-width: 800px; }
+
+.carousel__window {
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+}
+.carousel__track {
+  display: flex;
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1);   /* moviment suau */
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;                /* cada imatge ocupa tot l'ample */
+}
+.slide img { width: 100%; }
+.slide figcaption {
+  padding: .8rem;
+  background: var(--bg);
+  font-family: var(--font-title);
+  text-align: center;
+}
+
+/* Fletxes: només es veu el grup de la diapositiva activa */
+.arrows {
+  display: none;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--purple);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: transform var(--speed), background var(--speed);
+}
+.arrow:hover {
+  background: var(--red);
+  transform: scale(1.12);
+}
+
+/* Punts indicadors */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  width: fit-content;
+  margin-inline: auto;
+  margin-top: -2.2rem;           /* queden alineats amb les fletxes */
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  cursor: pointer;
+  transition: transform var(--speed), background var(--speed);
+}
