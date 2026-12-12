@@ -6,7 +6,9 @@
     2. Base (reset i etiquetes) 
     3. Utilitats (contenidor, seccions, text amagat)
     4. Components reutilitzables
-    5. Capçalera i menu*/
+    5. Capçalera i menu
+    6. Peu de pagina
+    7. Capçcalera de pagina interior*/
 
 /*===============
   Variables
@@ -373,4 +375,17 @@ input:focus-visible + .pill {
   color: var(--muted);
   font-size: .85rem;
   text-align: right;           /* copyright a la dreta */
+}
+
+/*===============
+  Capçalera de pagina interior
+  ===============*/
+
+.page-head {
+  padding: 5rem 0 4rem;
+  background: radial-gradient(circle at 50% 0, var(--purple), var(--bg) 70%);
+  text-align: center;
+}
+.page-head h1 {
+  animation: glow 3s ease-in-out infinite alternate;
 }
