@@ -212,6 +212,41 @@
   transform: scale(1.08) rotate(1.5deg);
 }
 
+/* --- Interruptor (checkbox amagat + label) --- */
+.switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.switch__track {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 30px;
+  background: var(--purple);
+  transition: background var(--speed);
+}
+.switch__track::after {          /* boleta */
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--speed);
+}
+
 /*===============
   Capçalera i menu
   ===============*/
