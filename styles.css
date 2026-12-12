@@ -197,6 +197,21 @@
   transition: border-color var(--speed), box-shadow var(--speed);
 }
 
+.card img {
+  width: 100%;
+  transition: transform .6s;
+}
+.card__body {
+  padding: 1.2rem;
+}
+.card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgb(75 29 110 / .7);
+}
+.card:hover img {
+  transform: scale(1.08) rotate(1.5deg);
+}
+
 /*===============
   Capçalera i menu
   ===============*/
