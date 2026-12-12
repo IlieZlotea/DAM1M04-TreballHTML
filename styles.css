@@ -138,6 +138,22 @@
   text-align: center;
 }
 
+/* --- Botons --- */
+.btn {
+  display: inline-block;
+  min-height: 48px;             /* mida per mòbils */
+  padding: .75rem 1.6rem;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  background: var(--gold);
+  color: var(--bg);
+  font: 700 1rem var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+
 /*===============
   Capçalera i menu
   ===============*/
