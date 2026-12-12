@@ -247,6 +247,31 @@
   transition: transform var(--speed);
 }
 
+/* --- Botons de pestanyes i filtres (radio amagat + label) --- */
+.pill {
+  display: inline-block;
+  margin: 0 .4rem .8rem 0;
+  padding: .7rem 1.4rem;
+  border: 2px solid var(--purple);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--speed), transform var(--speed);
+}
+.pill:hover {
+  transform: translateY(-2px);
+}
+input:checked + .pill {          /* pestanya activa */
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+  transform: scale(1.05);
+}
+input:focus-visible + .pill {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
 /*===============
   Capçalera i menu
   ===============*/
