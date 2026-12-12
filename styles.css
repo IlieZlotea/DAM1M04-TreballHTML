@@ -8,7 +8,15 @@
     4. Components reutilitzables
     5. Capçalera i menu
     6. Peu de pagina
-    7. Capçcalera de pagina interior*/
+    7. Capçcalera de pagina interior
+    8. Pagina inici
+    8. Pagina musica
+    9. Pagina historia
+    10. Pagina concerts
+    11. Pagina contacte
+    12. Animacions
+    13. Adaptacio a mobils
+    14. Moviment reduit*/
 
 /*===============
   Variables
@@ -352,6 +360,9 @@ input:focus-visible + .pill {
   color: var(--gold);
 }
 
+.menu-check,
+.burger { display: none; }
+
 /*===============
   Peu de pagina
   ===============*/
@@ -454,6 +465,15 @@ input:focus-visible + .pill {
   border-radius: 300px 300px var(--radius) var(--radius);
   animation: float 5s ease-in-out infinite;
 }
+
+/* Interruptor del hero: el checkbox està abans de .hero (~ = germà posterior) */
+#anim-hero:checked ~ .hero .hero__rays,
+#anim-hero:checked ~ .hero .hero__photo {
+  animation-play-state: paused;
+}
+#anim-hero:checked ~ .hero .switch__track { background: var(--red); }
+#anim-hero:checked ~ .hero .switch__track::after { transform: translateX(24px); }
+#anim-hero:focus-visible ~ .hero .switch { outline: 3px solid var(--gold); }
 
 /* --- Secció promocional --- */
 .promo {
@@ -961,4 +981,16 @@ input:focus-visible + .pill {
   }
   .gig__date { flex: auto; }
   .gig .btn { width: 100%; }
+}
+
+/*===============
+  Moviment reduit
+  ===============*/
+
+  @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
