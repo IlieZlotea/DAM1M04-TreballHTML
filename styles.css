@@ -4,7 +4,9 @@
    ÍNDEX
     1. Variables (colors, fonts, mides)
     2. Base (reset i etiquetes) 
-    3. Capçalera i menu*/
+    3. Utilitats (contenidor, seccions, text amagat)
+    4. Components reutilitzables
+    5. Capçalera i menu*/
 
 /*===============
   Variables
@@ -77,9 +79,68 @@
     outline-offset: 3px;
   }
 
-  /*===============
-    Capçalera i menu
-    ===============*/
+/*===============
+  Utilitats
+  ===============*/
+  
+.container {
+  width: min(1140px, 100% - 2rem);
+  margin-inline: auto;
+}
+.narrow  { max-width: 760px; }
+.center  { text-align: center; }
+
+.section     { padding: 4.5rem 0; }
+.section--alt { background: var(--surface); }
+
+/* Text només per a lectors de pantalla (amagat visualment) */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Enllaç */
+.skip {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .6rem 1rem;
+  background: var(--gold);
+  color: var(--bg);
+}
+.skip:focus { top: 1rem; }
+
+/*===============
+  Components reutilitzables
+  ===============*/
+
+/* --- Textos petits --- */
+.kicker,
+.tag {
+  color: var(--gold);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.muted,
+.note {
+  color: var(--muted);
+  font-size: .9rem;
+}
+.title {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+/*===============
+  Capçalera i menu
+  ===============*/
 
 /*Header*/
 .header {
