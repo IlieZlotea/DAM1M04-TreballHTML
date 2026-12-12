@@ -866,3 +866,99 @@ input:focus-visible + .pill {
   from { opacity: .1; transform: translateY(50px); }
   to   { opacity: 1; transform: none; }
 }
+
+/*===============
+  Adaptacio a mobils
+  ===============*/
+
+/* --- Mòbil: fins a 760px --- */
+@media (max-width: 760px) {
+
+  /* Menú hamburguesa (checkbox + :checked) */
+  .menu-check {                  /* checkbox invisible damunt la hamburguesa */
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 1rem;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    width: 48px;
+    height: 48px;
+    padding: 0 10px;
+    border-radius: 10px;
+  }
+  .burger span {
+    height: 3px;
+    background: var(--gold);
+    transition: transform var(--speed), opacity var(--speed);
+  }
+  .menu-check:focus-visible + .burger { outline: 3px solid var(--gold); }
+
+  /* Hamburguesa → creu quan el menú està obert */
+  .menu-check:checked + .burger span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+  .menu-check:checked + .burger span:nth-child(2) { opacity: 0; }
+  .menu-check:checked + .burger span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+  /* Menú desplegable: s'obre animant max-height */
+  .nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height .45s ease, visibility .45s;
+  }
+  .menu-check:checked ~ .nav {
+    max-height: 400px;
+    visibility: visible;
+  }
+  .nav ul {
+    flex-direction: column;
+    padding-bottom: 1rem;
+  }
+
+  /* Inici */
+  .hero__inner,
+  .promo { flex-direction: column; }
+  .hero__text,
+  .hero__figure { flex: auto; }
+  .promo__cover {
+    flex: auto;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  /* Història: la línia temporal passa a una sola columna */
+  .timeline::before { left: 8px; }
+  .event,
+  .event:nth-child(even) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-left: 2.5rem;
+  }
+  .event > * { flex: auto; }
+  .event::after {
+    top: 0;
+    left: 0;
+  }
+}
+
+/* --- Mòbil petit: fins a 600px --- */
+@media (max-width: 600px) {
+  /* Concerts: targeta en vertical */
+  .gig {
+    flex-direction: column;
+    text-align: center;
+  }
+  .gig__date { flex: auto; }
+  .gig .btn { width: 100%; }
+}
