@@ -180,6 +180,23 @@
   margin: 1.8rem 0;
 }
 
+/* --- Targetes --- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.card {
+  flex: 1 1 230px;               /* creix, encongeix amb base 230px */
+  max-width: 360px;
+  overflow: hidden;
+  border: 1px solid rgb(242 193 78 / .2);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+
 /*===============
   Capçalera i menu
   ===============*/
