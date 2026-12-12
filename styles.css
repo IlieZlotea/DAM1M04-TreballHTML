@@ -576,3 +576,46 @@ input:focus-visible + .pill {
   cursor: pointer;
   transition: transform var(--speed), background var(--speed);
 }
+
+/* --- Línia temporal --- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.timeline::before {              /* la línia vertical central */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: linear-gradient(var(--gold), var(--red), var(--purple));
+}
+.event {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+.event:nth-child(even) { flex-direction: row-reverse; }   /* alterna esquerra/dreta */
+.event > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.event::after {                  /* el cercle que pulsa sobre la línia */
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+.event img {
+  border-radius: var(--radius);
+  transition: transform var(--speed);
+}
+.event img:hover { transform: scale(1.05); }
