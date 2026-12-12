@@ -274,6 +274,28 @@ input:focus-visible + .pill {
   outline-offset: 2px;
 }
 
+/* --- Barra de progrés lligada al scroll (Tasca 6) --- */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transform-origin: left;
+    animation: progress linear;
+    animation-timeline: scroll();      /* avança segons el scroll */
+  }
+  /* Elements que apareixen quan entren a la pantalla */
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
 /*===============
   Capçalera i menu
   ===============*/
@@ -461,6 +483,10 @@ input:focus-visible + .pill {
   animation: beat 1s ease-in-out infinite alternate;
 }
 
+.equalizer rect:nth-child(2n) { animation-delay: -.4s; fill: var(--red); }
+.equalizer rect:nth-child(3n) { animation-delay: -.7s; }
+.equalizer:hover rect { animation-duration: .45s; }
+
 /*===============
   Pagina musica
   ===============*/
@@ -505,6 +531,12 @@ input:focus-visible + .pill {
   border: 0;
   border-radius: var(--radius);
 }
+
+/* Interruptor del vinil (el checkbox va just abans del label) */
+#vinil:checked ~ .vinyl { animation-play-state: paused; }
+#vinil:checked + .switch .switch__track { background: var(--red); }
+#vinil:checked + .switch .switch__track::after { transform: translateX(24px); }
+#vinil:focus-visible + .switch { outline: 3px solid var(--gold); }
 
 /*===============
   Pagina historia
@@ -576,6 +608,27 @@ input:focus-visible + .pill {
   cursor: pointer;
   transition: transform var(--speed), background var(--speed);
 }
+
+/* Diapositiva 1 */
+#s1:checked ~ .carousel__window .carousel__track { transform: translateX(0); }
+#s1:checked ~ .carousel__controls .arrows--1 { display: flex; }
+#s1:checked ~ .dots .dot:nth-child(1) { background: var(--gold); transform: scale(1.35); }
+#s1:focus-visible ~ .dots .dot:nth-child(1) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 2 */
+#s2:checked ~ .carousel__window .carousel__track { transform: translateX(-100%); }
+#s2:checked ~ .carousel__controls .arrows--2 { display: flex; }
+#s2:checked ~ .dots .dot:nth-child(2) { background: var(--gold); transform: scale(1.35); }
+#s2:focus-visible ~ .dots .dot:nth-child(2) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 3 */
+#s3:checked ~ .carousel__window .carousel__track { transform: translateX(-200%); }
+#s3:checked ~ .carousel__controls .arrows--3 { display: flex; }
+#s3:checked ~ .dots .dot:nth-child(3) { background: var(--gold); transform: scale(1.35); }
+#s3:focus-visible ~ .dots .dot:nth-child(3) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 4 */
+#s4:checked ~ .carousel__window .carousel__track { transform: translateX(-300%); }
+#s4:checked ~ .carousel__controls .arrows--4 { display: flex; }
+#s4:checked ~ .dots .dot:nth-child(4) { background: var(--gold); transform: scale(1.35); }
+#s4:focus-visible ~ .dots .dot:nth-child(4) { outline: 3px solid var(--text); outline-offset: 3px; }
 
 /* --- Línia temporal --- */
 .timeline {
@@ -682,6 +735,10 @@ input:focus-visible + .pill {
   display: none;
 }
 
+/* Canviar el nom de l'animació la reinicia cada vegada que canvies de filtre */
+#f-propers:checked  ~ .gigs .gig { animation-name: enter-left; }
+#f-esgotats:checked ~ .gigs .gig { animation-name: enter-right; }
+
 /*===============
   Pagina contacte
   ===============*/
@@ -761,3 +818,51 @@ input:focus-visible + .pill {
   border-color: var(--ko);
 }
 .form .btn { margin-top: 1.2rem; }
+
+/*===============
+  Animaciones
+  ===============*/
+
+  /* Títol de les pàgines interiors */
+@keyframes glow {
+  from { text-shadow: 0 0 5px var(--purple); }
+  to   { text-shadow: 0 0 30px var(--gold); }
+}
+/* Hero: raigs que giren, figura que flota */
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-16px); } }
+/* Equalitzador */
+@keyframes beat {
+  from { transform: scaleY(.2); }
+  to   { transform: scaleY(1); }
+}
+/* Vinil */
+@keyframes turn { to { transform: rotate(360deg); } }
+/* Canvi de pestanya */
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+}
+/* Línia temporal: cercle que pulsa */
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgb(242 193 78 / .7); }
+  to   { box-shadow: 0 0 0 16px transparent; }
+}
+/* Concerts: entrada de targetes (una per a cada filtre) */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes enter-left {
+  from { opacity: 0; transform: translateX(-30px); }
+}
+@keyframes enter-right {
+  from { opacity: 0; transform: translateX(30px); }
+}
+/* Animacions lligades al scroll */
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes reveal {
+  from { opacity: .1; transform: translateY(50px); }
+  to   { opacity: 1; transform: none; }
+}
