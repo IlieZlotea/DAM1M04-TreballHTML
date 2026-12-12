@@ -448,3 +448,60 @@ input:focus-visible + .pill {
 .promo__cover:hover { transform: rotate(-3deg) scale(1.04); }
 .promo__text { flex: 1; }
 .promo__text p { margin-bottom: 1.2rem; }
+
+/* --- Equalitzador SVG --- */
+.equalizer {
+  width: min(320px, 100%);
+  margin: 0 auto 1.5rem;
+  fill: var(--gold);
+}
+.equalizer rect {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: beat 1s ease-in-out infinite alternate;
+}
+
+/*===============
+  Pagina musica
+  ===============*/
+
+  /* --- Pestanyes Àlbums / Senzills ---
+   Els radios i els panells són semblans: el radio marcat mostra el seu panell. */
+.tabs { text-align: center; }
+.panel {
+  display: none;
+  margin-top: 2rem;
+  text-align: left;
+}
+#tab-albums:checked  ~ .panel--albums,
+#tab-singles:checked ~ .panel--singles {
+  display: block;
+  animation: fade .6s ease;
+}
+.panel .card { max-width: 270px; }
+
+/* --- Reproductor + vinil --- */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.player .switch {
+  justify-content: center;
+  width: 100%;
+}
+.vinyl {
+  width: min(280px, 100%);
+  animation: turn 6s linear infinite;
+}
+.player__frame {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.player iframe {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+}
