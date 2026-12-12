@@ -154,6 +154,32 @@
   transition: transform var(--speed), box-shadow var(--speed);
 }
 
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgb(242 193 78 / .35);
+}
+
+.btn--ghost {                    /* variant només amb contorn */
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn--off,                       /* variant desactivada */
+.btn--off:hover {
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.8rem 0;
+}
+
 /*===============
   Capçalera i menu
   ===============*/
