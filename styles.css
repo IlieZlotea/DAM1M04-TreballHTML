@@ -389,3 +389,46 @@ input:focus-visible + .pill {
 .page-head h1 {
   animation: glow 3s ease-in-out infinite alternate;
 }
+
+/*===============
+  Pagina inici
+  ===============*/
+
+  /* --- Hero --- */
+.hero {
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 40%, var(--purple), var(--bg) 65%);
+}
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: calc(100vh - 76px);
+  padding-block: 3rem;
+}
+.hero__text,
+.hero__figure { flex: 1 1 0; }
+.hero h1 span { color: var(--gold); }
+
+.hero__figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.hero__rays {                    /* raigs de llum que giren */
+  position: absolute;
+  inset: 5% 0;
+  max-width: 100%;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(242 193 78 / .22) 0 8deg, transparent 8deg 24deg);
+  animation: spin 30s linear infinite;
+}
+.hero__photo {
+  position: relative;
+  width: auto;
+  max-height: 70vh;
+  border-radius: 300px 300px var(--radius) var(--radius);
+  animation: float 5s ease-in-out infinite;
+}
