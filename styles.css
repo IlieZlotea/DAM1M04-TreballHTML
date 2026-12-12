@@ -1,5 +1,15 @@
-/*Base*/
-:root {
+/* ==========================================================================
+   QUEEN · Full d'estils
+   --------------------------------------------------------------------------
+   ÍNDEX
+    1. Variables (colors, fonts, mides)
+    2. Base (reset i etiquetes) */
+
+/*===============
+  Variables
+  ===============*/
+
+  :root {
     /* Colors */
     --bg: #0b0710;          /* fons general */
     --surface: #181022;     /* fons de seccions alternes */
@@ -19,6 +29,10 @@
     --radius: 16px;
     --speed: .35s;          /* durada de les transicions */
   }
+
+/*=============== 
+  Base 
+  ===============*/
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -77,6 +91,22 @@
     align-items: center;
     justify-content: space-between;
     min-height: 76px;
+}
+
+/* Logotip + nom */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font: 900 1.5rem var(--font-title);
+  letter-spacing: .2em;
+  text-decoration: none;
+}
+.brand img {
+  transition: transform var(--speed);
+}
+.brand:hover img {
+  transform: rotate(-12deg) scale(1.1); 
 }
 
 /*Footer*/
