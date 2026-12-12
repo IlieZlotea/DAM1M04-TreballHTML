@@ -619,3 +619,65 @@ input:focus-visible + .pill {
   transition: transform var(--speed);
 }
 .event img:hover { transform: scale(1.05); }
+
+/*===============
+  Pagina concerts
+  ===============*/
+
+.filters {
+  max-width: 880px;
+  text-align: center;
+}
+.gigs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+  text-align: left;
+}
+
+/* --- Targeta de concert --- */
+.gig {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.3rem;
+  border-left: 6px solid var(--ok);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform var(--speed);
+  animation: enter .5s ease both;
+}
+.gig:hover { transform: translateX(8px); }
+
+.gig__date {
+  flex: 0 0 90px;
+  color: var(--gold);
+  text-align: center;
+}
+.gig__date strong {
+  display: block;
+  font: 900 2.4rem var(--font-title);
+}
+.gig__info { flex: 1; }
+.status {
+  color: var(--ok);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/* Concert esgotat: vora vermella i fons ratllat */
+.gig--sold {
+  border-left-color: var(--red);
+  background: repeating-linear-gradient(135deg, var(--surface) 0 14px, #230d1b 14px 28px);
+}
+.gig--sold .status {
+  color: var(--ko);
+  text-transform: uppercase;
+}
+
+/* --- Filtres (radios #f-tots, #f-propers, #f-esgotats) --- */
+#f-propers:checked  ~ .gigs .gig--sold,
+#f-esgotats:checked ~ .gigs .gig--open {
+  display: none;
+}
