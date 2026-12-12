@@ -432,3 +432,19 @@ input:focus-visible + .pill {
   border-radius: 300px 300px var(--radius) var(--radius);
   animation: float 5s ease-in-out infinite;
 }
+
+/* --- Secció promocional --- */
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+.promo__cover {
+  flex: 0 1 380px;
+  min-width: 0;
+  border-radius: var(--radius);
+  transition: transform .6s;
+}
+.promo__cover:hover { transform: rotate(-3deg) scale(1.04); }
+.promo__text { flex: 1; }
+.promo__text p { margin-bottom: 1.2rem; }
