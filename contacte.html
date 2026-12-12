@@ -32,6 +32,51 @@
         </div>
       </header>
       
+          <!-- ===== CONTINGUT PRINCIPAL ===== -->
+      <main id="contingut">
+        <section class="page-head">
+          <div class="container">
+            <p class="kicker">Parlem</p>
+            <h1>Contacte</h1>
+            <p>Dades fictícies per a l'exercici.</p>
+          </div>
+        </section>
+        <section class="section">
+          <!-- DADES DE CONTACTE, MAPA I FORMULARI -->
+          <div class="container contact">
+            <div class="contact__info">
+              <h2>On som</h2>
+              <address>
+                <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Plaça de Catalunya, 1, Barcelona (adreça fictícia)</p>
+                <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+34900000000">+34 900 000 000</a></p>
+                <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:contacte@example.com">contacte@example.com</a></p>
+              </address>
+              <iframe class="map" title="Mapa de Google Maps: Plaça de Catalunya, Barcelona" src="https://www.google.com/maps?q=Pla%C3%A7a+de+Catalunya,+Barcelona&amp;output=embed" loading="lazy"></iframe>
+            </div>
+
+            <form class="form" action="#" method="get">
+              <h2>Escriu-nos</h2>
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" type="text" required minlength="2" pattern="[A-Za-zÀ-ÿ'·\- ]{2,50}" title="Només lletres, mínim 2" placeholder="El teu nom" autocomplete="name">
+              <label for="tel">Telèfon</label>
+              <input id="tel" name="telefon" type="tel" required pattern="[6789][0-9]{8}" title="9 xifres, començant per 6, 7, 8 o 9" placeholder="612345678" autocomplete="tel">
+              <label for="mail">Correu electrònic</label>
+              <input id="mail" name="correu" type="email" required pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}" title="exemple@domini.com" placeholder="exemple@domini.com" autocomplete="email">
+              <label for="motiu">Motiu de contacte</label>
+              <select id="motiu" name="motiu" required>
+                <option value="">Tria una opció</option>
+                <option value="concerts">Concerts</option>
+                <option value="premsa">Premsa</option>
+                <option value="altres">Altres</option>
+              </select>
+              <label for="msg">Missatge (mínim 10 caràcters)</label>
+              <textarea id="msg" name="missatge" rows="5" required minlength="10" placeholder="Explica'ns..."></textarea>
+              <button class="btn" type="submit">Enviar</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
       <footer class="footer">
         <div class="container footer__inner">
           <ul class="socials">
