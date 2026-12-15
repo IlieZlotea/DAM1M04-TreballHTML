@@ -1,0 +1,1102 @@
+/* ==========================================================================
+   QUEEN · Hoja de estilos única (la usan las 5 páginas)
+
+   ÍNDICE
+    1. Variables           9. Página Música
+    2. Base               10. Página Historia
+    3. Utilidades         11. Página Conciertos
+    4. Componentes        12. Página Contacto
+    5. Cabecera y menú    13. Animaciones
+    6. Pie de página      14. Responsive
+    7. Cabecera interior  15. Movimiento reducido
+    8. Página Inicio
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES
+   Sirven para guardar colores y medidas una vez y reutilizarlos con var().
+   Si cambias un valor aquí, cambia en toda la web.
+   ========================================================================== */
+
+/* ":root" es la etiqueta <html>: así las variables valen en todas partes */
+:root {
+  /* Colores */
+  --bg: #0b0710;          /* fondo general: casi negro con toque morado */
+  --surface: #181022;     /* fondo de secciones alternas y tarjetas */
+  --purple: #4b1d6e;      /* morado: bordes y degradados */
+  --red: #b5122f;         /* rojo: detalles y estados activos */
+  --gold: #f2c14e;        /* dorado: color de acento principal */
+  --text: #f6f1e7;        /* texto principal (blanco cálido) */
+  --muted: #bdb2c9;       /* texto secundario, más apagado */
+  --ok: #46d98a;          /* verde: disponible / campo válido */
+  --ko: #ff6b7d;          /* rojo claro: agotado / campo con error */
+
+  /* Tipografías (cargadas desde Google Fonts en el HTML) */
+  --font-title: "Cinzel", serif;           /* elegante, para los títulos */
+  --font-body: "Montserrat", sans-serif;   /* limpia, para el texto normal */
+
+  /* Medidas */
+  --radius: 16px;         /* redondeo de esquinas de tarjetas e imágenes */
+  --speed: .35s;          /* duración estándar de las transiciones */
+}
+
+
+/* ==========================================================================
+   2. BASE
+   Reglas generales para etiquetas HTML, sin necesidad de clases.
+   ========================================================================== */
+
+/* Reset: quita márgenes y rellenos por defecto del navegador.
+   Incluye ::before y ::after, los pseudo-elementos decorativos. */
+*, *::before, *::after {
+  box-sizing: border-box;   /* el padding y el borde no agrandan la caja */
+  margin: 0;                /* sin márgenes por defecto */
+  padding: 0;               /* sin rellenos por defecto */
+}
+
+/* Sirve para que los enlaces internos (#algo) se deslicen en vez de saltar */
+html {
+  scroll-behavior: smooth;  /* desplazamiento suave */
+}
+
+/* Estilo base de toda la página */
+body {
+  background: var(--bg);              /* fondo oscuro */
+  color: var(--text);                 /* texto claro */
+  font-family: var(--font-body);      /* fuente del texto normal */
+  line-height: 1.65;                  /* separación entre líneas (más aire = más legible) */
+  overflow-x: hidden;                 /* evita el scroll horizontal */
+}
+
+/* Sirve para que las imágenes nunca se salgan de su contenedor */
+img {
+  display: block;           /* quita el hueco bajo la imagen */
+  max-width: 100%;          /* nunca más ancha que su caja */
+  height: auto;             /* mantiene la proporción al reducirse */
+}
+
+/* Los títulos usan la fuente elegante */
+h1, h2, h3 {
+  font-family: var(--font-title);     /* fuente de títulos */
+  line-height: 1.15;                  /* líneas más juntas que en el texto normal */
+}
+/* clamp(mínimo, ideal, máximo): el tamaño se adapta al ancho de pantalla */
+h1 { font-size: clamp(2.4rem, 7vw, 5rem); }                       /* título principal */
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 1rem; } /* títulos de sección */
+h3 { font-size: 1.2rem; }                                          /* títulos pequeños */
+
+a { color: var(--gold); }              /* enlaces en dorado */
+ul, ol { list-style: none; }           /* quita viñetas y números de las listas */
+address { font-style: normal; }        /* quita la cursiva que trae <address> */
+
+/* Sirve para mostrar un contorno al navegar con el teclado (Tab).
+   No aparece al hacer clic con el ratón. */
+:focus-visible {
+  outline: 3px solid var(--gold);     /* contorno dorado grueso */
+  outline-offset: 3px;                /* separado del elemento */
+}
+
+
+/* ==========================================================================
+   3. UTILIDADES
+   Clases pequeñas que se añaden en el HTML donde hagan falta.
+   ========================================================================== */
+
+/* Sirve para centrar el contenido con un ancho máximo.
+   min() elige el valor más pequeño: 1140px en escritorio,
+   y en móvil todo el ancho menos 1rem de margen por lado. */
+.container {
+  width: min(1140px, 100% - 2rem);    /* ancho adaptable */
+  margin-inline: auto;                /* márgenes automáticos = centrado */
+}
+.narrow  { max-width: 760px; }        /* versión más estrecha, para textos largos */
+.center  { text-align: center; }      /* centra el texto */
+
+.section     { padding: 4.5rem 0; }   /* espacio arriba y abajo de cada sección */
+.section--alt { background: var(--surface); }   /* sección con otro fondo, para separar */
+
+/* Sirve para ocultar texto a la vista pero dejarlo para lectores de pantalla.
+   No se usa display:none porque eso también lo ocultaría para ellos. */
+.vh {
+  position: absolute;                 /* fuera del flujo de la página */
+  width: 1px;                         /* tamaño mínimo */
+  height: 1px;
+  overflow: hidden;                   /* recorta lo que sobre */
+  clip-path: inset(50%);              /* recorta todo el contenido: no se ve nada */
+  white-space: nowrap;                /* el texto no se parte en líneas */
+}
+
+/* Enlace "Saltar al contenido": escondido arriba, solo sale al usar Tab.
+   Sirve para que quien usa teclado se salte el menú. */
+.skip {
+  position: absolute;                 /* colocado libremente en la pantalla */
+  top: -5rem;                         /* escondido por encima de la ventana */
+  left: 1rem;
+  z-index: 100;                       /* por encima de todo */
+  padding: .6rem 1rem;                /* espacio interior */
+  background: var(--gold);            /* fondo dorado */
+  color: var(--bg);                   /* texto oscuro */
+}
+.skip:focus { top: 1rem; }            /* al recibir el foco baja y se hace visible */
+
+
+/* ==========================================================================
+   4. COMPONENTES REUTILIZABLES
+   Piezas que aparecen en varias páginas.
+   ========================================================================== */
+
+/* --- Textos pequeños --- */
+
+/* Sirve para las etiquetas cortas en mayúsculas (encima de un título) */
+.kicker,
+.tag {
+  color: var(--gold);                 /* dorado */
+  font-size: .8rem;                   /* pequeño */
+  font-weight: 700;                   /* negrita */
+  letter-spacing: .18em;              /* separación entre letras */
+  text-transform: uppercase;          /* todo en mayúsculas */
+}
+/* Sirve para fechas y notas con texto más apagado */
+.muted,
+.note {
+  color: var(--muted);                /* gris-lila suave */
+  font-size: .9rem;
+}
+/* Título de sección centrado */
+.title {
+  margin-bottom: 2.5rem;              /* espacio hasta el contenido */
+  text-align: center;
+}
+
+/* --- Botones --- */
+
+/* Sirve para el botón principal: dorado y con forma de píldora */
+.btn {
+  display: inline-block;              /* se comporta como texto pero admite tamaño */
+  min-height: 48px;                   /* tamaño cómodo para el dedo en móvil */
+  padding: .75rem 1.6rem;             /* espacio interior */
+  border: 2px solid var(--gold);      /* borde dorado */
+  border-radius: 50px;                /* esquinas muy redondas = píldora */
+  background: var(--gold);            /* relleno dorado */
+  color: var(--bg);                   /* texto oscuro */
+  font: 700 1rem var(--font-body);    /* atajo: negrita, tamaño y fuente */
+  text-align: center;
+  text-decoration: none;              /* quita el subrayado del enlace */
+  cursor: pointer;                    /* manita al pasar el ratón */
+  transition: transform var(--speed), box-shadow var(--speed);   /* anima solo estos cambios */
+}
+/* Al pasar el ratón: el botón sube y le sale un brillo dorado */
+.btn:hover {
+  transform: translateY(-3px);                        /* sube 3px */
+  box-shadow: 0 10px 25px rgb(242 193 78 / .35);      /* sombra dorada suave */
+}
+/* Variante solo con contorno */
+.btn--ghost {
+  background: transparent;            /* sin relleno */
+  color: var(--gold);                 /* texto dorado */
+}
+/* Variante desactivada (concierto agotado): apagada y sin efecto hover.
+   Se repite ":hover" para anular el efecto de subir. */
+.btn--off,
+.btn--off:hover {
+  border-color: var(--muted);         /* borde gris */
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;                   /* sin brillo */
+  transform: none;                    /* no sube */
+  cursor: not-allowed;                /* cursor de "prohibido" */
+}
+/* Sirve para poner botones en fila, y que bajen de línea si no caben */
+.actions {
+  display: flex;                      /* en fila */
+  flex-wrap: wrap;                    /* permite saltar de línea */
+  gap: 1rem;                          /* espacio entre botones */
+  margin: 1.8rem 0;                   /* espacio arriba y abajo */
+}
+
+/* --- Tarjetas (álbumes, novedades) --- */
+
+/* Sirve para colocar las tarjetas en fila, centradas y con salto de línea */
+.cards {
+  display: flex;
+  flex-wrap: wrap;                    /* bajan de línea si no caben */
+  justify-content: center;            /* centradas */
+  gap: 1.5rem;                        /* espacio entre tarjetas */
+}
+/* Cada tarjeta */
+.card {
+  flex: 1 1 230px;               /* base 230px; puede crecer y encoger */
+  max-width: 360px;              /* pero nunca más de 360px */
+  overflow: hidden;              /* la imagen respeta las esquinas redondeadas */
+  border: 1px solid rgb(242 193 78 / .2);   /* borde dorado muy suave */
+  border-radius: var(--radius);  /* esquinas redondeadas */
+  background: var(--bg);
+  transition: border-color var(--speed), box-shadow var(--speed);   /* anima el hover */
+}
+.card img {
+  width: 100%;                        /* la imagen ocupa todo el ancho */
+  transition: transform .6s;          /* el zoom se anima despacio */
+}
+/* Texto interior de la tarjeta */
+.card__body {
+  padding: 1.2rem;
+}
+/* Al pasar el ratón: borde dorado y sombra morada */
+.card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgb(75 29 110 / .7);
+}
+/* ...y la imagen hace zoom y se inclina un poco */
+.card:hover img {
+  transform: scale(1.08) rotate(1.5deg);
+}
+
+/* --- Interruptor (checkbox oculto + label) ---
+   El checkbox va justo antes del label para que el selector "+" lo encuentre. */
+
+/* Checkbox real, escondido (pero sigue funcionando y siendo accesible) */
+.switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;                         /* invisible */
+}
+/* Label que ve y pulsa el usuario */
+.switch {
+  display: inline-flex;
+  align-items: center;                /* centra interruptor y texto en vertical */
+  gap: .7rem;                         /* espacio entre interruptor y texto */
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* La barra de fondo del interruptor */
+.switch__track {
+  position: relative;                 /* para colocar la bolita dentro */
+  width: 52px;
+  height: 28px;
+  border-radius: 30px;                /* extremos redondos */
+  background: var(--purple);          /* color "apagado" */
+  transition: background var(--speed);   /* el color cambia suavemente */
+}
+/* La bolita que se desliza. "content" es obligatorio para que exista el ::after. */
+.switch__track::after {
+  content: "";
+  position: absolute;
+  top: 4px;                           /* margen respecto a la barra */
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;                 /* círculo perfecto */
+  background: var(--text);            /* bolita blanca */
+  transition: transform var(--speed); /* se desliza, no salta */
+}
+
+/* --- Botones de pestañas y filtros (radio oculto + label) --- */
+.pill {
+  display: inline-block;
+  margin: 0 .4rem .8rem 0;            /* separación a la derecha y abajo */
+  padding: .7rem 1.4rem;
+  border: 2px solid var(--purple);    /* borde morado = inactiva */
+  border-radius: 50px;                /* forma de píldora */
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--speed), transform var(--speed);
+}
+.pill:hover {
+  transform: translateY(-2px);        /* sube un poco al pasar el ratón */
+}
+/* Sirve para marcar en dorado la pestaña activa (la del radio marcado) */
+input:checked + .pill {
+  border-color: var(--gold);
+  background: var(--gold);            /* se rellena de dorado */
+  color: var(--bg);
+  transform: scale(1.05);             /* un poco más grande */
+}
+/* Contorno al navegar con teclado (el radio está oculto, así que se marca el label) */
+input:focus-visible + .pill {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* --- Barra de progreso ligada al scroll ---
+   Solo se muestra si el navegador soporta animation-timeline (@supports).
+   Si no lo soporta, la web funciona igual, sin la barra. */
+.progress { display: none; }          /* oculta por defecto */
+@supports (animation-timeline: scroll()) {
+  /* La barra fina de arriba que se va llenando */
+  .progress {
+    display: block;                   /* ahora sí se muestra */
+    position: fixed;                  /* fija arriba aunque hagas scroll */
+    inset: 0 0 auto 0;                /* atajo: pegada arriba, a todo el ancho */
+    z-index: 50;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold));   /* degradado rojo → dorado */
+    transform-origin: left;           /* crece desde la izquierda */
+    animation: progress linear;       /* usa la animación "progress" */
+    animation-timeline: scroll();     /* avanza según el scroll, no según el tiempo */
+  }
+  /* Sirve para que los elementos aparezcan al entrar en pantalla */
+  .reveal {
+    animation: reveal linear both;                  /* usa la animación "reveal" */
+    animation-timeline: view();                     /* depende de la posición en pantalla */
+    animation-range: entry 0% entry 60%;            /* ocurre mientras entra el elemento */
+  }
+}
+
+
+/* ==========================================================================
+   5. CABECERA Y MENÚ
+   ========================================================================== */
+
+/* Sirve para dejar la cabecera pegada arriba al hacer scroll */
+.header {
+  position: sticky;                   /* pegajosa */
+  top: 0;
+  z-index: 20;                        /* por encima del contenido */
+  border-bottom: 1px solid rgb(242 193 78 / .3);   /* línea dorada suave */
+  background: rgb(11 7 16 / .94);     /* fondo casi opaco */
+}
+/* Logo a la izquierda y menú a la derecha */
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;                    /* en móvil el menú baja a otra línea */
+  align-items: center;                /* centrado en vertical */
+  justify-content: space-between;     /* un grupo a cada extremo */
+  min-height: 76px;                   /* altura mínima de la cabecera */
+}
+
+/* Logotipo + nombre */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;                         /* espacio entre logo y nombre */
+  font: 900 1.5rem var(--font-title); /* negrita, tamaño y fuente */
+  letter-spacing: .2em;               /* letras separadas */
+  text-decoration: none;
+}
+.brand img {
+  transition: transform var(--speed); /* para animar el giro */
+}
+/* El logo gira al pasar el ratón */
+.brand:hover img {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* Menú de escritorio: enlaces en fila */
+.nav ul {
+  display: flex;
+  gap: .4rem;
+}
+.nav a {
+  display: block;                     /* toda el área es clicable, no solo el texto */
+  padding: .7rem .9rem;
+  border-bottom: 2px solid transparent;   /* transparente para que no "salte" al activarse */
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--speed), border-color var(--speed);
+}
+.nav a:hover { color: var(--gold); }  /* dorado al pasar el ratón */
+/* Sirve para marcar en dorado la página actual (usa aria-current del HTML) */
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--gold);   /* línea dorada debajo */
+  color: var(--gold);
+}
+
+/* El checkbox y la hamburguesa solo se usan en móvil (ver sección 14) */
+.menu-check,
+.burger { display: none; }
+
+
+/* ==========================================================================
+   6. PIE DE PÁGINA
+   ========================================================================== */
+.footer {
+  padding: 2rem 0;                    /* espacio arriba y abajo */
+  border-top: 1px solid rgb(242 193 78 / .3);   /* línea dorada suave */
+}
+/* Redes y copyright, apilados en columna */
+.footer__inner {
+  display: flex;
+  flex-direction: column;             /* uno debajo de otro */
+  gap: 1rem;
+}
+/* Fila de iconos centrada */
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+/* Cada icono, dentro de un círculo */
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;            /* icono centrado dentro del círculo */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;                 /* círculo */
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.3rem;                  /* tamaño del icono */
+  transition: transform var(--speed), background var(--speed);
+}
+/* El icono salta hacia arriba con el ratón o con el teclado */
+.social:hover,
+.social:focus-visible {
+  transform: translateY(-6px) scale(1.1);
+}
+/* Cada red toma el color de su marca al pasar el ratón */
+.social--instagram:hover { background: #c13584; }
+.social--tiktok:hover    { background: #000; }
+.social--youtube:hover   { background: #c4001a; }
+.social--spotify:hover   { background: #127a38; }
+
+/* Texto del copyright */
+.footer__copy {
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: right;           /* alineado a la derecha */
+}
+
+
+/* ==========================================================================
+   7. CABECERA DE PÁGINA INTERIOR (Música, Historia, Conciertos, Contacto)
+   ========================================================================== */
+
+/* Banner de título con degradado morado que se funde con el negro */
+.page-head {
+  padding: 5rem 0 4rem;               /* espacio arriba y abajo */
+  background: radial-gradient(circle at 50% 0, var(--purple), var(--bg) 70%);   /* degradado desde arriba al centro */
+  text-align: center;
+}
+/* El título brilla y se apaga (ver @keyframes glow) */
+.page-head h1 {
+  animation: glow 3s ease-in-out infinite alternate;   /* 3s, ida y vuelta, sin parar */
+}
+
+
+/* ==========================================================================
+   8. PÁGINA INICIO
+   ========================================================================== */
+
+/* --- Hero (portada principal) --- */
+.hero {
+  overflow: hidden;                   /* recorta lo que se salga (rayos) */
+  background: radial-gradient(circle at 75% 40%, var(--purple), var(--bg) 65%);   /* foco morado a la derecha */
+}
+/* Texto e ilustración en fila, a pantalla completa */
+.hero__inner {
+  display: flex;
+  align-items: center;                /* centrados en vertical */
+  gap: 2rem;
+  min-height: calc(100vh - 76px);     /* alto de pantalla menos la cabecera */
+  padding-block: 3rem;                /* espacio arriba y abajo */
+}
+/* Reparten el ancho a partes iguales */
+.hero__text,
+.hero__figure { flex: 1 1 0; }
+.hero h1 span { color: var(--gold); } /* "the Queen" en dorado */
+
+/* Contenedor de la ilustración */
+.hero__figure {
+  position: relative;                 /* referencia para colocar los rayos */
+  display: flex;
+  justify-content: center;
+}
+/* Rayos de luz que giran detrás de la figura */
+.hero__rays {
+  position: absolute;                 /* detrás, sin ocupar sitio */
+  inset: 5% 0;                        /* margen arriba y abajo */
+  max-width: 100%;
+  margin: auto;                       /* lo centra */
+  aspect-ratio: 1;                    /* ancho = alto (cuadrado) */
+  border-radius: 50%;                 /* cuadrado + 50% = círculo */
+  background: repeating-conic-gradient(rgb(242 193 78 / .22) 0 8deg, transparent 8deg 24deg);   /* rayos tipo sol */
+  animation: spin 30s linear infinite;   /* una vuelta cada 30s */
+}
+/* La ilustración, flotando */
+.hero__photo {
+  position: relative;                 /* para quedar por encima de los rayos */
+  width: auto;
+  max-height: 70vh;                   /* nunca más del 70% de la altura de pantalla */
+  border-radius: 300px 300px var(--radius) var(--radius);   /* arco arriba, esquinas suaves abajo */
+  animation: float 5s ease-in-out infinite;                 /* sube y baja */
+}
+
+/* Interruptor "Pausa la animación": el checkbox va antes de .hero, por eso se usa "~" */
+#anim-hero:checked ~ .hero .hero__rays,
+#anim-hero:checked ~ .hero .hero__photo {
+  animation-play-state: paused;                 /* congela las animaciones */
+}
+#anim-hero:checked ~ .hero .switch__track { background: var(--red); }              /* pista roja */
+#anim-hero:checked ~ .hero .switch__track::after { transform: translateX(24px); }  /* bolita a la derecha */
+#anim-hero:focus-visible ~ .hero .switch { outline: 3px solid var(--gold); }       /* foco con teclado */
+
+/* --- Sección promocional (último lanzamiento) --- */
+.promo {
+  display: flex;                      /* portada y texto en fila */
+  align-items: center;
+  gap: 3rem;
+}
+/* Portada del disco, que gira un poco con el ratón */
+.promo__cover {
+  flex: 0 1 380px;                    /* no crece, puede encoger, base 380px */
+  min-width: 0;                       /* evita que la imagen fuerce el ancho */
+  border-radius: var(--radius);
+  transition: transform .6s;
+}
+.promo__cover:hover { transform: rotate(-3deg) scale(1.04); }
+.promo__text { flex: 1; }                       /* el texto ocupa el resto */
+.promo__text p { margin-bottom: 1.2rem; }       /* espacio entre párrafos */
+
+/* --- Ecualizador SVG --- */
+.equalizer {
+  width: min(320px, 100%);            /* máximo 320px, o todo el ancho si es menor */
+  margin: 0 auto 1.5rem;              /* centrado y con espacio debajo */
+  fill: var(--gold);                  /* color de las barras (en SVG se usa "fill") */
+}
+/* Cada barra crece desde abajo */
+.equalizer rect {
+  transform-box: fill-box;            /* el origen se mide sobre la propia barra... */
+  transform-origin: bottom;           /* ...y crece desde su base */
+  animation: beat 1s ease-in-out infinite alternate;   /* sube y baja */
+}
+/* Sirve para desfasar las barras y que no se muevan todas igual */
+.equalizer rect:nth-child(2n) { animation-delay: -.4s; fill: var(--red); }   /* pares, en rojo */
+.equalizer rect:nth-child(3n) { animation-delay: -.7s; }                     /* cada tercera, otro desfase */
+.equalizer:hover rect { animation-duration: .45s; }   /* más rápido con el ratón */
+
+
+/* ==========================================================================
+   9. PÁGINA MÚSICA
+   ========================================================================== */
+
+/* --- Pestañas Álbumes / Sencillos ---
+   Los radios y los paneles son hermanos: el radio marcado muestra su panel. */
+.tabs { text-align: center; }         /* centra las píldoras */
+/* Panel de contenido de cada pestaña */
+.panel {
+  display: none;                      /* ocultos por defecto */
+  margin-top: 2rem;
+  text-align: left;
+}
+/* Sirve para mostrar solo el panel de la pestaña marcada */
+#tab-albums:checked  ~ .panel--albums,
+#tab-singles:checked ~ .panel--singles {
+  display: block;                     /* ahora sí se ve */
+  animation: fade .6s ease;           /* con un pequeño fundido */
+}
+.panel .card { max-width: 270px; }    /* tarjetas algo más pequeñas aquí */
+
+/* --- Reproductor + vinilo --- */
+.player {
+  display: flex;
+  flex-wrap: wrap;                    /* se apilan si no caben */
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.player .switch {
+  justify-content: center;
+  width: 100%;                        /* el interruptor ocupa su propia línea */
+}
+/* El vinilo gira sin parar */
+.vinyl {
+  width: min(280px, 100%);
+  animation: turn 6s linear infinite; /* una vuelta cada 6s */
+}
+.player__frame {
+  flex: 1 1 280px;                    /* el reproductor ocupa el espacio disponible */
+  min-width: 0;
+}
+.player iframe {
+  width: 100%;
+  border: 0;                          /* quita el borde feo del iframe */
+  border-radius: var(--radius);
+}
+
+/* Interruptor del vinilo: el checkbox va justo antes del label ("+") */
+#vinil:checked ~ .vinyl { animation-play-state: paused; }                       /* para el giro */
+#vinil:checked + .switch .switch__track { background: var(--red); }             /* pista roja */
+#vinil:checked + .switch .switch__track::after { transform: translateX(24px); } /* bolita a la derecha */
+#vinil:focus-visible + .switch { outline: 3px solid var(--gold); }              /* foco con teclado */
+
+
+/* ==========================================================================
+   10. PÁGINA HISTORIA
+   ========================================================================== */
+
+/* --- Carrusel sin JavaScript ---
+   4 radios (#s1..#s4). El radio marcado mueve la pista, muestra sus flechas
+   y enciende su punto. */
+.carousel { max-width: 800px; }       /* ancho máximo del carrusel */
+
+/* Ventana que solo deja ver una imagen */
+.carousel__window {
+  overflow: hidden;                   /* recorta las otras 3 imágenes */
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+}
+/* Las 4 imágenes en fila; al moverla de lado cambia la que se ve */
+.carousel__track {
+  display: flex;
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1);   /* movimiento suave */
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;                     /* cada imagen ocupa todo el ancho */
+}
+.slide img { width: 100%; }
+/* Pie de foto */
+.slide figcaption {
+  padding: .8rem;
+  background: var(--bg);
+  font-family: var(--font-title);
+  text-align: center;
+}
+
+/* Flechas: hay un grupo por diapositiva, pero solo se ve el de la activa */
+.arrows {
+  display: none;                      /* ocultas por defecto */
+  justify-content: space-between;     /* una flecha a cada lado */
+  margin-top: 1rem;
+}
+/* Cada flecha, en un círculo */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--purple);
+  font-size: 2rem;                    /* tamaño del símbolo ‹ › */
+  cursor: pointer;
+  transition: transform var(--speed), background var(--speed);
+}
+.arrow:hover {
+  background: var(--red);             /* se vuelve roja */
+  transform: scale(1.12);             /* y crece un poco */
+}
+
+/* Puntos indicadores */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  width: fit-content;                 /* mide solo lo que ocupan los puntos... */
+  margin-inline: auto;                /* ...y así se centra */
+  margin-top: -2.2rem;                /* margen negativo: los sube a la altura de las flechas */
+}
+/* Cada punto */
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);           /* gris = inactivo */
+  cursor: pointer;
+  transition: transform var(--speed), background var(--speed);
+}
+
+/* Cada diapositiva repite el mismo patrón, en este orden:
+   1) mueve la pista, 2) muestra sus flechas, 3) enciende su punto
+   (dorado y más grande), 4) contorno de foco con teclado. */
+
+/* Diapositiva 1 */
+#s1:checked ~ .carousel__window .carousel__track { transform: translateX(0); }      /* sin desplazar */
+#s1:checked ~ .carousel__controls .arrows--1 { display: flex; }                     /* flechas visibles */
+#s1:checked ~ .dots .dot:nth-child(1) { background: var(--gold); transform: scale(1.35); }   /* punto 1 encendido */
+#s1:focus-visible ~ .dots .dot:nth-child(1) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 2 */
+#s2:checked ~ .carousel__window .carousel__track { transform: translateX(-100%); }  /* una imagen a la izquierda */
+#s2:checked ~ .carousel__controls .arrows--2 { display: flex; }
+#s2:checked ~ .dots .dot:nth-child(2) { background: var(--gold); transform: scale(1.35); }
+#s2:focus-visible ~ .dots .dot:nth-child(2) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 3 */
+#s3:checked ~ .carousel__window .carousel__track { transform: translateX(-200%); }  /* dos imágenes */
+#s3:checked ~ .carousel__controls .arrows--3 { display: flex; }
+#s3:checked ~ .dots .dot:nth-child(3) { background: var(--gold); transform: scale(1.35); }
+#s3:focus-visible ~ .dots .dot:nth-child(3) { outline: 3px solid var(--text); outline-offset: 3px; }
+/* Diapositiva 4 */
+#s4:checked ~ .carousel__window .carousel__track { transform: translateX(-300%); }  /* tres imágenes */
+#s4:checked ~ .carousel__controls .arrows--4 { display: flex; }
+#s4:checked ~ .dots .dot:nth-child(4) { background: var(--gold); transform: scale(1.35); }
+#s4:focus-visible ~ .dots .dot:nth-child(4) { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* --- Línea temporal --- */
+.timeline {
+  position: relative;                 /* referencia para la línea central */
+  display: flex;
+  flex-direction: column;             /* hitos uno debajo de otro */
+  gap: 2.5rem;
+}
+/* Línea vertical central, dibujada con un pseudo-elemento */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;                          /* ocupa toda la altura */
+  left: 50%;                          /* en el centro */
+  width: 3px;
+  background: linear-gradient(var(--gold), var(--red), var(--purple));   /* degradado de arriba abajo */
+}
+/* Cada hito: imagen a un lado, texto al otro */
+.event {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4rem;                          /* espacio para la línea central */
+}
+.event:nth-child(even) { flex-direction: row-reverse; }   /* los pares invierten el orden: zigzag */
+/* Imagen y texto, mismo ancho */
+.event > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Círculo que late sobre la línea */
+.event::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);              /* centrado justo en la línea */
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;       /* onda que se repite */
+}
+.event img {
+  border-radius: var(--radius);
+  transition: transform var(--speed);
+}
+.event img:hover { transform: scale(1.05); }   /* zoom al pasar el ratón */
+
+
+/* ==========================================================================
+   11. PÁGINA CONCIERTOS
+   ========================================================================== */
+/* Zona de filtros y lista, centrada y con ancho máximo */
+.filters {
+  max-width: 880px;
+  text-align: center;
+}
+/* Lista de conciertos, uno debajo de otro */
+.gigs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+  text-align: left;                   /* el texto de cada concierto va a la izquierda */
+}
+
+/* --- Tarjeta de concierto (fecha | ciudad y sala | botón) --- */
+.gig {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.3rem;
+  border-left: 6px solid var(--ok);   /* franja verde = hay entradas */
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform var(--speed);
+  animation: enter .5s ease both;     /* aparece con un fundido */
+}
+.gig:hover { transform: translateX(8px); }   /* se desplaza a la derecha */
+
+/* Bloque de la fecha, de ancho fijo */
+.gig__date {
+  flex: 0 0 90px;                     /* ni crece ni encoge */
+  color: var(--gold);
+  text-align: center;
+}
+/* El día, en grande y en su propia línea */
+.gig__date strong {
+  display: block;
+  font: 900 2.4rem var(--font-title);
+}
+.gig__info { flex: 1; }               /* ciudad y sala ocupan el espacio sobrante */
+/* Texto "Entradas disponibles" */
+.status {
+  color: var(--ok);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/* Concierto agotado: franja roja y fondo a rayas diagonales */
+.gig--sold {
+  border-left-color: var(--red);      /* franja roja */
+  background: repeating-linear-gradient(135deg, var(--surface) 0 14px, #230d1b 14px 28px);   /* rayas de 14px */
+}
+.gig--sold .status {
+  color: var(--ko);                   /* texto rojo claro */
+  text-transform: uppercase;          /* en mayúsculas */
+}
+
+/* --- Filtros (radios #f-tots, #f-propers, #f-esgotats) ---
+   Sirven para ocultar los conciertos que no corresponden al filtro marcado.
+   "Todos" no necesita regla porque no oculta nada. */
+#f-propers:checked  ~ .gigs .gig--sold,      /* "Próximos": oculta agotados */
+#f-esgotats:checked ~ .gigs .gig--open {     /* "Agotados": oculta disponibles */
+  display: none;
+}
+/* Cambiar el nombre de la animación la reinicia cada vez que cambias de filtro */
+#f-propers:checked  ~ .gigs .gig { animation-name: enter-left; }    /* entran desde la izquierda */
+#f-esgotats:checked ~ .gigs .gig { animation-name: enter-right; }   /* entran desde la derecha */
+
+
+/* ==========================================================================
+   12. PÁGINA CONTACTO
+   ========================================================================== */
+/* Datos y formulario en dos columnas; se apilan si no caben */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+/* Cada columna intenta medir 320px */
+.contact__info,
+.form {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.contact address p { margin-bottom: .8rem; }    /* espacio entre líneas de datos */
+.contact address a {
+  display: inline-block;
+  padding: .4rem 0;                   /* más alto = más fácil de pulsar */
+}
+/* Iconos de contacto, con ancho fijo para que el texto quede alineado */
+.contact i {
+  width: 1.8rem;
+  color: var(--gold);
+}
+/* Mapa incrustado */
+.map {
+  width: 100%;
+  height: 320px;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* --- Formulario --- */
+/* Etiqueta y campo en columna, sobre fondo de tarjeta */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 1.8rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.form label {
+  margin-top: .6rem;                  /* separa cada campo del anterior */
+  font-weight: 600;
+}
+/* Sirve para que todos los campos tengan el mismo aspecto */
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: .75rem 1rem;
+  border: 2px solid var(--purple);    /* borde morado por defecto */
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem var(--font-body);    /* los campos no heredan la fuente solos */
+  transition: border-color var(--speed), box-shadow var(--speed), transform var(--speed);
+}
+.form textarea { resize: vertical; }    /* solo se puede estirar hacia abajo */
+
+/* :focus → el campo crece un poco y se ilumina con un halo dorado */
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  box-shadow: 0 0 0 4px rgb(242 193 78 / .4);
+  transform: scale(1.02);
+}
+
+/* Validación visual: borde verde si es válido, rojo si no.
+   ":not(:placeholder-shown)" evita marcar error en campos todavía vacíos. */
+.form input:not(:placeholder-shown):valid,
+.form textarea:not(:placeholder-shown):valid,
+.form select:valid {
+  border-color: var(--ok);            /* verde = correcto */
+}
+.form input:not(:placeholder-shown):invalid,
+.form textarea:not(:placeholder-shown):invalid,
+.form select:focus:invalid {          /* el desplegable solo se marca en rojo mientras está enfocado */
+  border-color: var(--ko);            /* rojo = error */
+}
+.form .btn { margin-top: 1.2rem; }    /* espacio sobre el botón de enviar */
+
+
+/* ==========================================================================
+   13. ANIMACIONES (@keyframes)
+   Definen qué cambia; luego se activan con "animation: nombre ..." arriba.
+   Si falta "from" o "to", se usa el estado normal del elemento.
+   ========================================================================== */
+
+/* Título de las páginas interiores: resplandor de morado a dorado */
+@keyframes glow {
+  from { text-shadow: 0 0 5px var(--purple); }    /* resplandor pequeño morado */
+  to   { text-shadow: 0 0 30px var(--gold); }     /* resplandor grande dorado */
+}
+/* Hero: rayos que giran y figura que flota */
+@keyframes spin  { to { transform: rotate(360deg); } }        /* vuelta completa */
+@keyframes float { 50% { transform: translateY(-16px); } }    /* a mitad sube 16px y vuelve */
+/* Ecualizador: la barra sube y baja */
+@keyframes beat {
+  from { transform: scaleY(.2); }     /* barra al 20% de altura */
+  to   { transform: scaleY(1); }      /* barra completa */
+}
+/* Vinilo: vuelta completa */
+@keyframes turn { to { transform: rotate(360deg); } }
+/* Cambio de pestaña: aparece subiendo */
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }   /* invisible y 20px más abajo */
+}
+/* Línea temporal: onda que se expande desde el círculo */
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgb(242 193 78 / .7); }  /* sin onda */
+  to   { box-shadow: 0 0 0 16px transparent; }        /* onda grande que se desvanece */
+}
+/* Conciertos: entrada de tarjetas (una variante por filtro) */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(20px); }   /* desde abajo */
+}
+@keyframes enter-left {
+  from { opacity: 0; transform: translateX(-30px); }  /* desde la izquierda */
+}
+@keyframes enter-right {
+  from { opacity: 0; transform: translateX(30px); }   /* desde la derecha */
+}
+/* Animaciones ligadas al scroll */
+@keyframes progress {                 /* barra de progreso: de vacía a llena */
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes reveal {                   /* aparición al entrar en pantalla */
+  from { opacity: .1; transform: translateY(50px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================================
+   14. RESPONSIVE (MEDIA QUERIES)
+   Sirven para aplicar reglas solo en pantallas pequeñas. Van al final para
+   que pisen a las reglas de escritorio.
+   ========================================================================== */
+
+/* --- Móvil: hasta 760px --- */
+@media (max-width: 760px) {
+
+  /* Menú hamburguesa (checkbox + :checked) */
+
+  /* Checkbox invisible colocado justo sobre la hamburguesa: recibe el clic */
+  .menu-check {
+    display: block;                   /* en escritorio estaba oculto */
+    position: absolute;               /* se mide desde la cabecera (sticky) */
+    top: 14px;
+    right: 1rem;
+    z-index: 2;                       /* por encima de la hamburguesa */
+    width: 48px;
+    height: 48px;
+    opacity: 0;                       /* invisible */
+    cursor: pointer;
+  }
+  /* Las tres rayitas, en columna */
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;                         /* separación entre rayas */
+    width: 48px;
+    height: 48px;
+    padding: 0 10px;
+    border-radius: 10px;
+  }
+  /* Cada rayita */
+  .burger span {
+    height: 3px;
+    background: var(--gold);
+    transition: transform var(--speed), opacity var(--speed);   /* para animar la X */
+  }
+  .menu-check:focus-visible + .burger { outline: 3px solid var(--gold); }   /* foco con teclado */
+
+  /* Con el menú abierto, la hamburguesa se convierte en una X */
+  .menu-check:checked + .burger span:nth-child(1) { transform: translateY(10px) rotate(45deg); }    /* 1ª raya baja y gira */
+  .menu-check:checked + .burger span:nth-child(2) { opacity: 0; }                                   /* 2ª desaparece */
+  .menu-check:checked + .burger span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }  /* 3ª sube y gira */
+
+  /* Menú desplegable: cerrado mide 0; al abrirlo crece con max-height.
+     (No se puede animar "height: auto", por eso se usa max-height.) */
+  .nav {
+    width: 100%;                      /* ocupa su propia línea */
+    max-height: 0;                    /* cerrado */
+    overflow: hidden;                 /* recorta el contenido */
+    visibility: hidden;               /* evita tabular a enlaces ocultos */
+    transition: max-height .45s ease, visibility .45s;
+  }
+  .menu-check:checked ~ .nav {
+    max-height: 400px;                /* abierto */
+    visibility: visible;
+  }
+  /* Enlaces en columna */
+  .nav ul {
+    flex-direction: column;
+    padding-bottom: 1rem;
+  }
+
+  /* Inicio: elementos apilados en vertical */
+  .hero__inner,
+  .promo { flex-direction: column; }
+  .hero__text,
+  .hero__figure { flex: auto; }       /* quita el reparto 50/50 */
+  .promo__cover {
+    flex: auto;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  /* Historia: la línea temporal pasa a una sola columna */
+  .timeline::before { left: 8px; }    /* la línea se mueve al borde izquierdo */
+  .event,
+  .event:nth-child(even) {            /* también los pares, para anular su row-reverse */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-left: 2.5rem;             /* deja sitio a la línea */
+  }
+  .event > * { flex: auto; }
+  .event::after {                     /* el círculo se coloca sobre la línea izquierda */
+    top: 0;
+    left: 0;
+  }
+}
+
+/* --- Móvil pequeño: hasta 600px --- */
+@media (max-width: 600px) {
+  /* Conciertos: tarjeta en vertical y botón a todo el ancho */
+  .gig {
+    flex-direction: column;
+    text-align: center;
+  }
+  .gig__date { flex: auto; }
+  .gig .btn { width: 100%; }
+}
+
+
+/* ==========================================================================
+   15. MOVIMIENTO REDUCIDO
+   Sirve para quitar animaciones a quien lo pide en los ajustes de su sistema
+   (hay personas a las que las animaciones les marean).
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }     /* sin desplazamiento suave */
+  *, *::before, *::after {
+    animation: none !important;       /* apaga animaciones; !important para que gane siempre */
+    transition: none !important;      /* apaga transiciones */
+  }
+}
